@@ -1,0 +1,7 @@
+{% macro dfeStepper(params) %}
+{% set params = params | dfeOptions %}
+{% set horizontal = params.horizontal | default(false) | dfeBoolean %}
+<div class="dfe-stepper{% if horizontal %} dfe-stepper--horizontal{% endif %}">
+  <ol class="dfe-stepper__list" role="list" aria-label="{{ params.label | dfeRequiredText | escape }}">{% if caller %}{{ caller() }}{% endif %}</ol>
+</div>
+{% endmacro %}

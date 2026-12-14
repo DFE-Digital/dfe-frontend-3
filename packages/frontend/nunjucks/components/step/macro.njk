@@ -1,0 +1,14 @@
+{% macro dfeStep(params) %}
+{% set params = params | dfeStepOptions %}
+{% set title = params.title | dfeRequiredText %}
+{% set href = params.href | dfeOptionalTarget %}
+<li class="dfe-stepper__item dfe-stepper__item--{{ params.status }}"{% if params.status == "current" %} aria-current="step"{% endif %}>
+  <span class="dfe-stepper__number" aria-hidden="true"></span>
+  <div class="dfe-stepper__content">
+    {% if href %}<a class="govuk-link dfe-stepper__title" href="{{ href | escape }}">{{ title | escape }}</a>{% else %}<span class="dfe-stepper__title">{{ title | escape }}</span>{% endif %}
+    <span class="dfe-stepper__status">{{ params.statusText | escape }}</span>
+    {% if params.description %}<p class="dfe-stepper__description">{{ params.description | escape }}</p>{% endif %}
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+</li>
+{% endmacro %}

@@ -1,0 +1,19 @@
+{% macro dfeChip(params) %}
+{% set params = params | dfeChipOptions %}
+{% set text = params.text | dfeRequiredText %}
+{% set href = params.href | dfeOptionalUrl %}
+{% set removeHref = params.removeHref | dfeOptionalUrl %}
+{% set selected = params.selected | default(false) | dfeBoolean %}
+{% set imageSrc = params.imageSrc | dfeOptionalUrl %}
+{% set imageAlt = params.imageAlt | dfeOptionalText %}
+{% set tag = "a" if href else "span" %}
+<{{ tag }} class="{% if href %}govuk-link {% endif %}dfe-chip{% if params.size == 'large' %} dfe-chip--large{% endif %}{% if selected %} dfe-chip--selected{% endif %}{% if removeHref %} dfe-chip--removable{% endif %}"{% if href %} href="{{ href | escape }}"{% endif %}>
+  {% if imageSrc %}<img class="dfe-chip__image" src="{{ imageSrc | escape }}" alt="{{ imageAlt | escape }}" loading="lazy" decoding="async">{% endif %}
+  {% if caller %}{{ caller() }}{% endif %}
+  <span class="dfe-chip__text">{{ text | escape }}</span>
+  {% if removeHref %}
+    {% set removeText = params.removeText | default("Remove") | dfeRequiredText %}
+    <a class="govuk-link dfe-chip__remove" href="{{ removeHref | escape }}" aria-label="{{ (removeText + ' ' + text) | escape }}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"></path></svg></a>
+  {% endif %}
+</{{ tag }}>
+{% endmacro %}

@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --dfe-font-family: Arial, sans-serif;
+
+  color: var(--dfe-color-text);
+  font-family: var(--dfe-font-family);
+}
+
+:root[data-dfe-font="inter"] {
+  --dfe-font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--dfe-color-text);
+  font-family: var(--dfe-font-family);
+}
+
+.dfe-prose {
+  max-width: 70ch;
+  overflow-wrap: break-word;
+}

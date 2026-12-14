@@ -1,0 +1,56 @@
+{
+  "name": "dfe-frontend3",
+  "version": "0.1.0",
+  "description": "DfE Frontend 3 styles and interaction helpers",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/dfe-frontend.css",
+    "./design-tokens.json": "./dist/design-tokens.json",
+    "./nunjucks": {
+      "types": "./dist/nunjucks.d.ts",
+      "import": "./dist/nunjucks.js"
+    },
+    "./nunjucks/components/*": "./nunjucks/components/*"
+  },
+  "files": [
+    "dist",
+    "nunjucks",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json && node scripts/copy-static-assets.cjs",
+    "test": "npm run build && node test/font-preference.test.js && node test/header-styles.test.js && node test/design-tokens.test.js && node test/nunjucks.test.js && node test/header-search.test.js && node test/component-macros.test.js && node test/components.test.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "govuk-frontend": "6.6.0",
+    "jsdom": "20.0.3",
+    "nunjucks": "3.2.4",
+    "sass": "1.77.8",
+    "typescript": "^5.4.5"
+  },
+  "peerDependencies": {
+    "govuk-frontend": "^6.6.0",
+    "nunjucks": "^3.2.4"
+  },
+  "peerDependenciesMeta": {
+    "govuk-frontend": {
+      "optional": true
+    },
+    "nunjucks": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=14.17"
+  },
+  "license": "OGL-UK-3.0"
+}

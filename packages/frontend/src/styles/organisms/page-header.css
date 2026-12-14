@@ -1,0 +1,67 @@
+.dfe-page-header {
+  margin-block-end: 1.5rem;
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--dfe-color-border-subtle);
+}
+
+.dfe-page-header .govuk-breadcrumbs {
+  margin-block: 0 1rem;
+}
+
+.dfe-page-header__title {
+  margin: 0;
+  color: var(--dfe-color-text);
+  font-size: clamp(1.5rem, 1.25rem + 0.5vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.dfe-page-header__description {
+  max-width: 70ch;
+  margin: 0.75rem 0 0;
+  color: var(--dfe-color-text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.dfe-page-header--documentation {
+  margin-block-end: 1.5rem;
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+.dfe-page-header--documentation .dfe-page-header__title {
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  line-height: 1.15;
+}
+
+.dfe-link-list,
+.dfe-search-results {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dfe-link-list li,
+.dfe-search-results li {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--dfe-color-border-subtle);
+}
+
+.dfe-link-list a {
+  font-size: 1.0625rem;
+}
+
+.dfe-search-results__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.dfe-search-results__description {
+  margin: 0;
+  color: var(--dfe-color-text-secondary);
+  line-height: 1.6;
+}

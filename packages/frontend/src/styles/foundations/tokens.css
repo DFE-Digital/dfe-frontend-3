@@ -1,0 +1,15 @@
+:root {
+  --dfe-color-brand: var(--dfe-color-blue);
+  --dfe-color-text: #0b0c0c;
+  --dfe-color-link: #1d70b8;
+  --dfe-color-link-visited: #4c2c92;
+  --dfe-color-border: #b1b4b6;
+  --dfe-color-footer: #f3f2f1;
+  --dfe-color-navigation-background: #f6f7f8;
+  --dfe-color-navigation-active: #e4edf5;
+  --dfe-color-navigation-link: #1a65a6;
+  --dfe-color-text-secondary: #505a5f;
+  --dfe-color-border-subtle: #d8dde0;
+  --dfe-layout-navigation-width: 16rem;
+  --dfe-layout-secondary-navigation-width: 14rem;
+}

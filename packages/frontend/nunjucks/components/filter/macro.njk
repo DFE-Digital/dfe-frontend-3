@@ -1,0 +1,15 @@
+{% macro dfeFilter(params) %}
+{% set params = params | dfeOptions %}
+{% set method = params.method | default("get") | dfeGetMethod %}
+{% set id = params.id | dfeId %}
+<section id="{{ id | escape }}" class="dfe-filter" aria-labelledby="{{ id | escape }}-heading">
+  <div class="dfe-filter__header"><h2 class="dfe-filter__title" id="{{ id | escape }}-heading">{{ params.label | dfeRequiredText | escape }}</h2></div>
+  <form class="dfe-filter__content" method="{{ method }}" action="{{ params.action | dfeUrl | escape }}">
+    {% if caller %}{{ caller() }}{% endif %}
+    <div class="dfe-filter__actions">
+      <button class="govuk-button" type="submit">Apply filters</button>
+      {% if params.clearHref is defined and params.clearHref is not none %}<a class="govuk-link" href="{{ params.clearHref | dfeUrl | escape }}">Clear all</a>{% endif %}
+    </div>
+  </form>
+</section>
+{% endmacro %}

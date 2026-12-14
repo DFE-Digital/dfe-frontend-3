@@ -1,0 +1,20 @@
+{% macro dfeCard(params) %}
+{% set params = params | dfeCardOptions %}
+{% set title = params.title | dfeRequiredText %}
+{% set href = params.href | dfeOptionalUrl %}
+{% set tag = "h" + (params.headingLevel | default(3) | dfeHeadingLevel(2, 6)) %}
+{% set imageSrc = params.imageSrc | dfeOptionalUrl %}
+{% set imageAlt = params.imageAlt | dfeOptionalText %}
+{% set header = params.header | dfeOptionalText %}
+{% set footer = params.footer | dfeOptionalText %}
+{% set fullLink = params.fullLink | default(false) | dfeBoolean %}
+<article class="dfe-card{% if fullLink %} dfe-card--linked{% endif %}">
+  {% if header %}<div class="dfe-card__header">{{ header | escape }}</div>{% endif %}
+  {% if imageSrc %}<img class="dfe-card__image" src="{{ imageSrc | escape }}" alt="{{ imageAlt | escape }}" loading="lazy" decoding="async">{% endif %}
+  <div class="dfe-card__body">
+    <{{ tag }} class="dfe-card__title">{% if href %}<a class="govuk-link{% if fullLink %} dfe-card__link{% endif %}" href="{{ href | escape }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}</{{ tag }}>
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+  {% if footer %}<div class="dfe-card__footer">{{ footer | escape }}</div>{% endif %}
+</article>
+{% endmacro %}

@@ -1,0 +1,7 @@
+{% macro dfeDownload(params) %}
+{% set params = params | dfeOptions %}
+{% set type = params.fileType | dfeOptionalText | trim %}
+{% set size = params.fileSize | dfeOptionalText | trim %}
+{% set details = type + (", " if type and size else "") + size %}
+<div class="dfe-download"><a class="govuk-link dfe-download__link" href="{{ params.href | dfeUrl | escape }}">{{ params.text | dfeRequiredText | escape }}</a>{% if details %}<span class="dfe-download__meta"> ({{ details | escape }})</span>{% endif %}</div>
+{% endmacro %}

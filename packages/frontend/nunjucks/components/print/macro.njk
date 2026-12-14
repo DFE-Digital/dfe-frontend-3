@@ -1,0 +1,4 @@
+{% macro dfePrint(params = {}) %}
+{% set params = params | dfeOptions %}
+<button type="button" class="govuk-link dfe-print" data-dfe-print disabled><span class="material-symbols-outlined" aria-hidden="true">print</span>{{ params.text | default("Print this page") | dfeRequiredText | escape }}</button>
+{% endmacro %}

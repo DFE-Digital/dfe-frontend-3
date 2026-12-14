@@ -1,0 +1,6 @@
+{% macro dfeSideNavigation(params) %}
+{% set params = params | dfeOptions %}
+<nav class="dfe-side-navigation" aria-label="{{ params.label | dfeRequiredText | escape }}">
+  <ul class="dfe-side-navigation__list">{% if caller %}{{ caller() }}{% endif %}</ul>
+</nav>
+{% endmacro %}

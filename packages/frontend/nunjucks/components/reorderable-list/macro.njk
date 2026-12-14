@@ -1,0 +1,4 @@
+{% macro dfeReorderableList(params) %}
+{% set params = params | dfeOptions %}
+<ol id="{{ params.id | dfeId | escape }}" class="dfe-reorderable-list" aria-label="{{ params.label | dfeRequiredText | escape }}" data-dfe-reorderable data-dfe-order-name="{{ params.orderName | default("order") | dfeName | escape }}">{% if caller %}{{ caller() }}{% endif %}</ol>
+{% endmacro %}

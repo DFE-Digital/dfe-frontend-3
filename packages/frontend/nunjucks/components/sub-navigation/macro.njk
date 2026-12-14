@@ -1,0 +1,8 @@
+{% macro dfeSubNavigation(params) %}
+{% set params = params | dfeOptions %}
+{% set sticky = false %}
+{% if params.sticky is defined %}{% set sticky = params.sticky | dfeBoolean %}{% endif %}
+<nav class="dfe-sub-navigation dfe-page-navigation{% if not sticky %} dfe-page-navigation--static{% endif %}" data-dfe-sub-navigation aria-label="{{ params.label | dfeRequiredText | escape }}">
+  <ul class="dfe-sub-navigation__list">{% if caller %}{{ caller() }}{% endif %}</ul>
+</nav>
+{% endmacro %}

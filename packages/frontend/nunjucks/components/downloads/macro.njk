@@ -1,0 +1,7 @@
+{% macro dfeDownloads(params = {}) %}
+{% set params = params | dfeOptions %}
+<section class="dfe-downloads">
+  <h2 class="govuk-heading-m">{{ params.title | default("Documents") | dfeRequiredText | escape }}</h2>
+  <ul class="govuk-list">{% if caller %}{{ caller() }}{% endif %}</ul>
+</section>
+{% endmacro %}

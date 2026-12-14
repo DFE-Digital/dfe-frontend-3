@@ -1,0 +1,10 @@
+{% macro dfeProgress(params) %}
+{% set params = params | dfeOptions %}
+{% set id = params.id | dfeId %}
+{% set state = params | dfeProgress %}
+<div class="dfe-progress{% if state.colour %} dfe-progress--{{ state.colour }}{% endif %}{% if state.size != "normal" %} dfe-progress--{{ state.size }}{% endif %}{% if state.striped %} dfe-progress--striped{% endif %}{% if state.animated %} dfe-progress--animated{% endif %}">
+  <label class="govuk-label" for="{{ id | escape }}">{{ params.label | dfeRequiredText | escape }}</label>
+  <progress class="dfe-progress__bar" id="{{ id | escape }}"{% if not state.indeterminate %} value="{{ state.value }}"{% endif %} max="{{ state.max }}"{% if state.valueText %} aria-valuetext="{{ state.text | escape }}"{% endif %}>{{ state.text | escape }}</progress>
+  <span class="dfe-progress__text">{{ state.text | escape }}</span>
+</div>
+{% endmacro %}

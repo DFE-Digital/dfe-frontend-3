@@ -1,0 +1,53 @@
+{% from "../header-search/macro.njk" import dfeHeaderSearch, dfeSearchIcon %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% macro dfeHeader(params = {}) %}
+{% set params = params | dfeHeaderOptions %}
+{% set homeUrl = params.homeUrl | default("/") | dfeUrl %}
+{% set logoUrl = params.logoUrl | default("/assets/dfe-logo-white.png") | dfeUrl %}
+{% set serviceName = params.serviceName | dfeOptionalText %}
+{% set interactive = params.searchIcon or params.showMenu or params.profileUrl or params.signInUrl or params.signOutAction %}
+<header class="govuk-header{% if interactive %} dfe-header--interactive{% endif %}">
+  <div class="govuk-header__container govuk-width-container dfe-header__container">
+    <div class="govuk-header__logo dfe-header__logo">
+      <a class="govuk-header__homepage-link dfe-logo-link" href="{{ homeUrl | escape }}">
+        <img class="govuk-header__logotype" src="{{ logoUrl | escape }}" alt="Department for Education" width="276" height="30">
+      </a>
+    </div>
+    {% if interactive %}<div class="dfe-header__actions">{% endif %}
+    {% if params.searchAction is defined and params.searchAction != null and params.searchIcon %}
+      <details class="dfe-header__search-toggle" data-dfe-header-disclosure>
+        <summary class="govuk-header__link dfe-header__action"><span class="govuk-visually-hidden">Search</span>{{ dfeSearchIcon() }}</summary>
+        <div class="dfe-header__search-panel">{{ dfeHeaderSearch(params) }}</div>
+      </details>
+    {% elif params.searchAction is defined and params.searchAction != null %}
+      {{ dfeHeaderSearch(params) }}
+    {% endif %}
+    {% if params.profileUrl is defined and params.profileUrl != null %}
+      <a class="govuk-header__link dfe-header__action" href="{{ params.profileUrl | dfeUrl | escape }}">{{ params.profileText | default("Your profile") | dfeRequiredText | escape }}</a>
+    {% endif %}
+    {% if params.signInUrl is defined and params.signInUrl != null %}
+      <a class="govuk-header__link dfe-header__action" href="{{ params.signInUrl | dfeUrl | escape }}">Sign in</a>
+    {% endif %}
+    {% if params.signOutAction is defined and params.signOutAction != null %}
+      <form class="dfe-header__sign-out" method="post" action="{{ params.signOutAction | dfeLocalAction | escape }}">
+        <input type="hidden" name="{{ params.signOutTokenName | default('__RequestVerificationToken') | dfeRequiredText | escape }}" value="{{ params.signOutToken | dfeRequiredText | escape }}">
+        <button class="govuk-header__link dfe-header__action" type="submit">Sign out</button>
+      </form>
+    {% endif %}
+    {% if params.showMenu %}
+      {% if not caller %}{{ "" | dfeRequiredText }}{% endif %}
+      {% set menuContent %}{{ caller() }}{% endset %}
+      {% if not (menuContent | trim) %}{{ "" | dfeRequiredText }}{% endif %}
+      <details class="dfe-header__menu" data-dfe-header-disclosure>
+        <summary class="govuk-header__link dfe-header__action">{{ params.menuLabel | default("Menu") | dfeRequiredText | escape }}</summary>
+        <nav class="dfe-mega-menu" aria-label="{{ params.menuLabel | default('Menu') | dfeRequiredText | escape }} links">{{ menuContent }}</nav>
+      </details>
+    {% endif %}
+    {% if interactive %}</div>{% endif %}
+  </div>
+</header>
+{% if serviceName | trim %}
+  {{ govukServiceNavigation({serviceName: serviceName | escape, serviceUrl: homeUrl | escape}) }}
+{% endif %}
+{% endmacro %}

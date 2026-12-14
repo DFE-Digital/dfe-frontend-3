@@ -1,0 +1,268 @@
+.dfe-header__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.dfe-header--interactive {
+  position: relative;
+}
+
+.dfe-header__logo {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dfe-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.dfe-header__action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 0;
+  color: var(--dfe-color-white);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.dfe-header__actions summary {
+  list-style: none;
+}
+
+.dfe-header__actions summary::-webkit-details-marker {
+  display: none;
+}
+
+.dfe-header__menu > summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-start: 0.5rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.dfe-header__menu[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.dfe-header__sign-out {
+  margin: 0;
+}
+
+.dfe-header__search-panel,
+.dfe-mega-menu {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  box-sizing: border-box;
+  padding: 1rem;
+  box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 20%);
+}
+
+.dfe-header__search-panel {
+  inset-inline-end: 0;
+  width: min(100%, 24rem);
+  background: var(--dfe-color-brand);
+}
+
+.dfe-header__search-panel .dfe-header-search {
+  width: 100%;
+  margin: 0;
+}
+
+.dfe-mega-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem;
+  inset-inline: 0;
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--dfe-color-text);
+  background: var(--dfe-color-white);
+  border-block-end: 3px solid var(--dfe-color-brand);
+}
+
+.dfe-mega-menu__group {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dfe-mega-menu__group .govuk-list {
+  margin-block-end: 0;
+}
+
+.dfe-header-search {
+  position: relative;
+  display: flex;
+  width: min(100%, 15.625rem);
+  margin-block: 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.3684210526;
+}
+
+.dfe-header-search__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.dfe-header-search__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.3125rem 0.625rem;
+  border: 0;
+  border-radius: 0;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  appearance: none;
+  color: var(--dfe-color-text);
+  background-color: var(--dfe-color-white);
+  font: inherit;
+}
+
+.dfe-header-search__input::placeholder {
+  color: var(--dfe-color-text-secondary);
+  opacity: 1;
+}
+
+.dfe-header-search__button {
+  box-sizing: border-box;
+  display: grid;
+  flex: 0 0 2.75rem;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--dfe-color-blue);
+  background-color: #cfe2f3;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dfe-header-search__button:hover {
+  background-color: #eef6fc;
+}
+
+.dfe-header-search__button:active {
+  background-color: #b1d4ea;
+}
+
+.dfe-header-search__icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  pointer-events: none;
+}
+
+.dfe-header-search__input:focus {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--dfe-color-yellow);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 4px var(--dfe-color-text);
+}
+
+.dfe-header-search__button:focus {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--dfe-color-yellow);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 4px var(--dfe-color-text);
+  color: var(--dfe-color-text);
+  background-color: var(--dfe-color-yellow);
+}
+
+.dfe-header-search__suggestions,
+.dfe-header-search__status:not(.govuk-visually-hidden) {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 10;
+  inset-inline: 0;
+  top: calc(100% + 0.25rem);
+  margin: 0;
+  border: 2px solid var(--dfe-color-text);
+  color: var(--dfe-color-text);
+  background-color: var(--dfe-color-white);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 15%);
+  text-align: start;
+}
+
+.dfe-header-search__suggestions {
+  max-height: min(24rem, 50vh);
+  overflow-y: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.dfe-header-search__suggestions[hidden] {
+  display: none;
+}
+
+.dfe-header-search__suggestions [role="option"],
+.dfe-header-search__status:not(.govuk-visually-hidden) {
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.dfe-header-search__suggestions [role="option"] {
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.dfe-header-search__suggestions [role="option"] + [role="option"] {
+  border-top: 1px solid var(--dfe-color-border);
+}
+
+.dfe-header-search__suggestions [role="option"]:hover {
+  background-color: var(--dfe-color-blue-tint-95);
+}
+
+.dfe-header-search__suggestions [aria-selected="true"] {
+  background-color: var(--dfe-color-blue-tint-80);
+  box-shadow: inset 0 0 0 2px var(--dfe-color-blue-shade-50);
+}
+
+.dfe-header-search__suggestion-title,
+.dfe-header-search__suggestion-description {
+  display: block;
+}
+
+.dfe-header-search__suggestion-title {
+  font-weight: 700;
+}
+
+.dfe-header-search__suggestion-description {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 40rem) {
+  .dfe-header-search {
+    width: 100%;
+    margin-block-start: 0;
+  }
+}

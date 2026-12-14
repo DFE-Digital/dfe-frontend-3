@@ -1,0 +1,8 @@
+node_modules/
+**/bin/
+**/obj/
+packages/frontend/dist/
+src/DfE.Frontend.Razor/wwwroot/
+artifacts/
+*.nupkg
+*.tgz

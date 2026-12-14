@@ -1,0 +1,14 @@
+.dfe-logo-link {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+}
+
+.dfe-logo-link img {
+  max-width: 100%;
+  height: auto;
+}
+
+.dfe-logo-link:focus img {
+  filter: brightness(0);
+}

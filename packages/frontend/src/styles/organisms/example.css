@@ -1,0 +1,17 @@
+.dfe-example {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-block-end: 1.5rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--dfe-color-border-subtle);
+  background-color: #fff;
+}
+
+.dfe-example:focus-visible,
+.dfe-code:focus-visible,
+.dfe-reference:focus-visible {
+  outline: 3px solid #ffdd00;
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--dfe-color-text);
+}

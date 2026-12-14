@@ -1,0 +1,29 @@
+.govuk-footer {
+  padding-block: 2rem;
+  color: var(--dfe-color-text);
+  background-color: var(--dfe-color-footer);
+}
+
+.govuk-footer__container {
+  box-sizing: border-box;
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+}
+
+.govuk-footer a {
+  color: var(--dfe-color-link);
+}
+
+.govuk-footer a:visited {
+  color: var(--dfe-color-link-visited);
+}
+
+.govuk-footer a:focus-visible {
+  outline: 3px solid #ffdd00;
+  outline-offset: 3px;
+}
+
+.govuk-footer,
+.govuk-footer * {
+  font-family: var(--dfe-font-family);
+}

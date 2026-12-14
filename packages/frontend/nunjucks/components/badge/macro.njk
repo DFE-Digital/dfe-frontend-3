@@ -1,0 +1,5 @@
+{% macro dfeBadge(params) %}
+{% set params = params | dfeOptions %}
+{% set variant = params.variant | dfeVariant %}
+<span class="dfe-badge{% if variant %} dfe-badge--{{ variant }}{% endif %}">{{ params.text | dfeRequiredText | escape }}</span>
+{% endmacro %}

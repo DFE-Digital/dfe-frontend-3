@@ -1,0 +1,11 @@
+{% macro dfeIntervention(params) %}
+{% set params = params | dfeOptions %}
+{% set title = params.title | dfeRequiredText %}
+{% set description = params.description | dfeOptionalText %}
+{% set focusTarget = params.focusTarget | dfeOptionalId %}
+<aside class="dfe-intervention" data-dfe-intervention{% if focusTarget %} data-dfe-intervention-focus="{{ focusTarget | escape }}"{% endif %} aria-label="{{ title | escape }}">
+  <h2 class="dfe-intervention__title">{{ title | escape }}</h2>
+  {% if description | trim %}<p class="dfe-intervention__description">{{ description | escape }}</p>{% endif %}
+  {% if caller %}{{ caller() }}{% endif %}
+</aside>
+{% endmacro %}

@@ -1,0 +1,12 @@
+{% macro dfeTable(params) %}
+{% set params = params | dfeOptions %}
+{% set searchable = params.searchable | default(false) | dfeBoolean %}
+{% set sortable = params.sortable | default(false) | dfeBoolean %}
+{% set dataTables = params.dataTables | default(false) | dfeBoolean %}
+<div id="{{ params.id | dfeId | escape }}" class="dfe-table" data-dfe-table data-dfe-searchable="{{ 'true' if searchable else 'false' }}" data-dfe-sortable="{{ 'true' if sortable else 'false' }}"{% if dataTables %} data-dfe-datatable{% endif %}>
+  <table class="govuk-table">
+    <caption class="govuk-table__caption">{{ params.caption | dfeRequiredText | escape }}</caption>
+    {% if caller %}{{ caller() }}{% endif %}
+  </table>
+</div>
+{% endmacro %}

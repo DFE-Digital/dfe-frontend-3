@@ -1,0 +1,51 @@
+.dfe-documentation {
+  max-width: 76rem;
+  margin-inline: auto;
+  --dfe-page-navigation-height: 4rem;
+}
+
+.dfe-documentation__body {
+  padding-block-start: 1.5rem;
+  overflow-wrap: break-word;
+}
+
+.dfe-documentation__body > :is(p, ul, ol) {
+  max-width: 70ch;
+}
+
+.dfe-documentation__body > h2 {
+  margin-block-start: 2.5rem;
+}
+
+.dfe-documentation__body [id] {
+  scroll-margin-block-start: calc(var(--dfe-page-navigation-height) + 1rem);
+}
+
+.dfe-documentation > .dfe-page-header {
+  scroll-margin-block-start: 1rem;
+}
+
+.dfe-reference {
+  max-width: 100%;
+  margin-block-end: 2rem;
+  overflow-x: auto;
+}
+
+.dfe-reference .govuk-table {
+  min-width: 40rem;
+  margin-block-end: 0;
+  font-size: 1rem;
+}
+
+.dfe-reference code {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.dfe-token-swatch {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-block-end: 0.5rem;
+  border: 1px solid var(--dfe-color-border);
+}

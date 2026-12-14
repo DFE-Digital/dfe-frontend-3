@@ -1,0 +1,15 @@
+.dfe-code {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  overflow: auto;
+  border: 1px solid var(--dfe-color-border-subtle);
+  background-color: var(--dfe-color-footer);
+  color: var(--dfe-color-text);
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+}

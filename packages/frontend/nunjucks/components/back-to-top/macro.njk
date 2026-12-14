@@ -1,0 +1,6 @@
+{% macro dfeBackToTop(params = {}) %}
+{% set params = params | dfeOptions %}
+{% set fixed = false %}
+{% if params.fixed is defined %}{% set fixed = params.fixed | dfeBoolean %}{% endif %}
+<a class="govuk-link dfe-back-to-top{% if fixed %} dfe-back-to-top--fixed{% endif %}" href="{{ params.target | default("#main-content") | dfeTarget | escape }}" data-dfe-back-to-top>{% if fixed %}<svg class="dfe-back-to-top__icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 12 6-6 6 6M12 6v12"></path></svg>{% endif %}{{ params.text | default("Back to top") | dfeRequiredText | escape }}</a>
+{% endmacro %}

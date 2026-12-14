@@ -1,0 +1,8 @@
+{% macro dfeToggleSwitch(params) %}
+{% set params = params | dfeOptions %}
+{% set id = params.id | dfeId %}
+<div class="dfe-toggle-switch">
+  <input class="dfe-toggle-switch__input" type="checkbox" role="switch" id="{{ id | escape }}" name="{{ params.name | dfeName | escape }}"{% if params.checked | default(false) | dfeBoolean %} checked{% endif %}>
+  <label class="dfe-toggle-switch__label" for="{{ id | escape }}">{{ params.label | dfeRequiredText | escape }}</label>
+</div>
+{% endmacro %}

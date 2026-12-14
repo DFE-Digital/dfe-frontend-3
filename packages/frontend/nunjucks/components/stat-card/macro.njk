@@ -1,0 +1,10 @@
+{% macro dfeStatCard(params) %}
+{% set params = params | dfeOptions %}
+{% set description = params.description | dfeOptionalText %}
+{% set tag = "h" + (params.headingLevel | default(3) | dfeHeadingLevel(2, 6)) %}
+<article class="dfe-stat-card">
+  <{{ tag }} class="dfe-stat-card__title">{{ params.title | dfeRequiredText | escape }}</{{ tag }}>
+  <p class="dfe-stat-card__value">{{ params.value | dfeRequiredText | escape }}</p>
+  {% if description | trim %}<p class="dfe-stat-card__description">{{ description | escape }}</p>{% endif %}
+</article>
+{% endmacro %}

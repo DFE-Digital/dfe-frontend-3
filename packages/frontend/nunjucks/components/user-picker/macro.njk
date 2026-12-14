@@ -1,0 +1,11 @@
+{% macro dfeUserPicker(params) %}
+{% set params = params | dfeOptions %}
+{% set id = params.id | dfeId %}
+<div class="govuk-form-group">
+  <label class="govuk-label" for="{{ id | escape }}">{{ params.label | dfeRequiredText | escape }}</label>
+  <select class="govuk-select" id="{{ id | escape }}" name="{{ params.name | dfeName | escape }}" data-dfe-autocomplete data-dfe-user-picker{% if params.required | default(false) | dfeBoolean %} required{% endif %}>
+    <option value="">Choose a user</option>
+    {% if caller %}{{ caller() }}{% endif %}
+  </select>
+</div>
+{% endmacro %}

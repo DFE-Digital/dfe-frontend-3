@@ -1,0 +1,14 @@
+{% macro dfeHero(params) %}
+{% set params = params | dfeOptions %}
+{% set description = params.description | dfeOptionalText %}
+{% set eyebrow = params.eyebrow | dfeOptionalText %}
+{% set tag = "h" + (params.headingLevel | default(2) | dfeHeadingLevel(1, 6)) %}
+<header class="dfe-hero">
+  <div class="dfe-hero__inner">
+    {% if eyebrow | trim %}<p class="dfe-hero__eyebrow">{{ eyebrow | escape }}</p>{% endif %}
+    <{{ tag }} class="dfe-hero__title">{{ params.title | dfeRequiredText | escape }}</{{ tag }}>
+    {% if description | trim %}<p class="dfe-hero__description">{{ description | escape }}</p>{% endif %}
+    {% if caller %}{{ caller() }}{% endif %}
+  </div>
+</header>
+{% endmacro %}

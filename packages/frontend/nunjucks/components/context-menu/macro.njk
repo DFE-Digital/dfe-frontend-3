@@ -1,0 +1,9 @@
+{% macro dfeContextMenu(params = {}) %}
+{% set params = params | dfeOptions %}
+{% set label = params.label | default("Actions") | dfeRequiredText %}
+{% set icon = params.icon | default(false) | dfeBoolean %}
+<div class="dfe-context-menu{% if icon %} dfe-context-menu--icon{% endif %}" data-dfe-context-menu>
+  <button type="button" class="govuk-button govuk-button--secondary dfe-context-menu__toggle" disabled{% if icon %} title="{{ label | escape }}"{% endif %}>{% if icon %}<span class="material-symbols-outlined" aria-hidden="true">more_vert</span><span class="govuk-visually-hidden">{{ label | escape }}</span>{% else %}{{ label | escape }}{% endif %}</button>
+  <ul class="dfe-context-menu__list" role="list" aria-label="{{ label | escape }}">{% if caller %}{{ caller() }}{% endif %}</ul>
+</div>
+{% endmacro %}

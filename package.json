@@ -1,0 +1,12 @@
+{
+  "name": "dfe-frontend3-workspace",
+  "private": true,
+  "scripts": {
+    "install:frontend": "npm --prefix packages/frontend install",
+    "build": "npm --prefix packages/frontend run build && node scripts/copy-razor-assets.cjs",
+    "serve": "npm run build && dotnet run --project tools/DfE.Frontend.AssetServer --no-launch-profile --urls http://localhost:5181",
+    "test:frontend": "npm --prefix packages/frontend test",
+    "pack:npm": "cd packages/frontend && npm pack",
+    "pack:nuget": "npm run build && dotnet pack src/DfE.Frontend.Razor/DfE.Frontend.Razor.csproj --configuration Release --output artifacts"
+  }
+}

@@ -1,0 +1,4 @@
+{% macro dfeToolbar(params) %}
+{% set params = params | dfeOptions %}
+<div class="dfe-toolbar" role="group" aria-label="{{ params.label | dfeRequiredText | escape }}">{% if caller %}{{ caller() }}{% endif %}</div>
+{% endmacro %}

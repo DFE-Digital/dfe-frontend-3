@@ -1,0 +1,18 @@
+{% macro dfeModal(params) %}
+{% set params = params | dfeModalOptions(caller) %}
+{% set id = params.id | dfeId %}
+<dialog open class="dfe-dialog dfe-modal dfe-modal--{{ params.position }} dfe-modal--{{ params.size }}" id="{{ id | escape }}" data-dfe-dialog aria-labelledby="{{ id | escape }}-title">
+  <div class="dfe-modal__header">
+    <h2 class="dfe-modal__title" id="{{ id | escape }}-title">{{ params.title | dfeRequiredText | escape }}</h2>
+    <button type="button" class="dfe-modal__close" aria-label="Close modal" title="Close modal" data-dfe-dialog-close disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  </div>
+  <div class="dfe-dialog__body">{% if caller %}{{ caller('body') }}{% endif %}</div>
+  <div class="dfe-modal__footer">
+    {% if params.customFooter %}
+      {{ caller('footer') }}
+    {% else %}
+      <button type="button" class="govuk-button govuk-button--secondary" data-dfe-dialog-close disabled>Close</button>
+    {% endif %}
+  </div>
+</dialog>
+{% endmacro %}

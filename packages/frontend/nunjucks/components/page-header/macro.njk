@@ -1,0 +1,12 @@
+{% macro dfePageHeader(params) %}
+{% set params = params | dfeOptions %}
+{% set title = params.title | dfeRequiredText %}
+{% set description = params.description | dfeOptionalText %}
+{% set id = params.id | dfeOptionalText %}
+{% set documentation = params.isDocumentation | default(false) | dfeBoolean %}
+<header class="dfe-page-header{% if documentation %} dfe-page-header--documentation{% endif %}"{% if id | trim %} id="{{ id | escape }}"{% endif %}>
+  {% if caller %}{{ caller() }}{% endif %}
+  <h1 class="dfe-page-header__title">{{ title | escape }}</h1>
+  {% if description | trim %}<p class="dfe-page-header__description">{{ description | escape }}</p>{% endif %}
+</header>
+{% endmacro %}

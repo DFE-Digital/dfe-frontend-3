@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DfE.Frontend.Razor/DfE.Frontend.Razor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DfE.Frontend.Tests/DfE.Frontend.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DfE.Frontend.AssetServer/DfE.Frontend.AssetServer.csproj" />
+  </Folder>
+</Solution>

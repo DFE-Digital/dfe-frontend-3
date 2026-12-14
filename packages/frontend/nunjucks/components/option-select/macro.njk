@@ -1,0 +1,12 @@
+{% macro dfeOptionSelect(params) %}
+{% set params = params | dfeOptions %}
+{% set label = params.label | dfeRequiredText %}
+{% set searchable = params.searchable | default(true) | dfeBoolean %}
+<details open id="{{ params.id | dfeId | escape }}" class="dfe-option-select" data-dfe-option-select data-dfe-searchable="{{ 'true' if searchable else 'false' }}">
+  <summary>{{ label | escape }}</summary>
+  <fieldset>
+    <legend class="govuk-visually-hidden">{{ label | escape }}</legend>
+    {% if caller %}{{ caller() }}{% endif %}
+  </fieldset>
+</details>
+{% endmacro %}
